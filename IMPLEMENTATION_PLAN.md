@@ -399,22 +399,22 @@ CREATE TABLE deployments (
 
 #### Frontend
 
-- [ ] Integrate `mermaid` library (client-side rendering)
-- [ ] **MermaidRenderer**: render Mermaid source from `graph_update` events
-- [ ] **DiagramTabs**: switch between Flowchart, ERD, Sequence
-- [ ] **DiffOverlay**: red/green node highlighting on redesign cycles
+- [x] Integrate `mermaid` library (client-side rendering)
+- [x] **MermaidRenderer**: render Mermaid source from `graph_update` events
+- [x] **DiagramTabs**: switch between Flowchart, ERD, Sequence
+- [ ] **DiffOverlay**: red/green node highlighting on redesign cycles (backend already sends a unified `diff` per diagram)
 - [ ] Smooth transition animations when diagrams update
 - [ ] Architecture version history sidebar (optional)
 
 #### Backend
 
-- [ ] `finalize_architecture()` tool call detection from Cofounder LLM
-- [ ] OpenAI GPT-5 Nano client for Mermaid generation
-- [ ] Mermaid syntax validator (regex + headless parser fallback)
-- [ ] Architecture snapshot persistence (version tracking)
-- [ ] Emit `graph_update` events per diagram type
-- [ ] Emit `phase_change` event: `negotiation → architecture`
-- [ ] Topological dependency parser (`topo_sorter.py`): parse Mermaid graph → execution order
+- [x] `finalize_architecture()` tool call detection from Cofounder LLM
+- [x] OpenAI GPT-5 Nano client for Mermaid generation (with up to 3 repair passes)
+- [x] Mermaid syntax validator (regex, line-numbered issues) — headless parser fallback still to do
+- [x] Architecture snapshot persistence (version tracking)
+- [x] Emit `graph_update` events per diagram type
+- [x] Emit `phase_change` event: `negotiation → architecture`
+- [x] Topological dependency parser (`topo_sorter.py`): parse Mermaid graph → execution order
 
 #### Deliverable
 

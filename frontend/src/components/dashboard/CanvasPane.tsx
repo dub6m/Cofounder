@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import { GitBranch, Database, ArrowRightLeft, Lock } from "lucide-react";
 import type { DiagramType, GraphUpdate } from "@/types/architecture";
+import MermaidRenderer from "./MermaidRenderer";
 
 interface CanvasPaneProps {
   diagrams: Record<DiagramType, string | null>;
@@ -97,10 +98,10 @@ export default function CanvasPane({ diagrams, isFinalized }: CanvasPaneProps) {
           <div className="animate-fade-in">
             {diagrams[activeTab] ? (
               <div className="glass-panel p-6 rounded-xl">
-                {/* Phase 2: This will be replaced with actual Mermaid rendering */}
-                <pre className="text-xs text-[var(--text-secondary)] font-mono whitespace-pre-wrap overflow-auto">
-                  {diagrams[activeTab]}
-                </pre>
+                <MermaidRenderer
+                  key={activeTab}
+                  source={diagrams[activeTab] as string}
+                />
               </div>
             ) : (
               <div className="flex items-center justify-center h-48 text-sm text-[var(--text-muted)]">
