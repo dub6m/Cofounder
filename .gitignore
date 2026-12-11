@@ -16,6 +16,9 @@ out/
 dist/
 *.egg-info/
 
+# ── Generated architecture workspaces ─────
+workspaces/
+
 # ── Database (local dev) ──────────────────
 *.db
 *.sqlite3

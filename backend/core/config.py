@@ -52,6 +52,7 @@ class Settings(BaseSettings):
     # ── Aider ──────────────────────────────────────────────────
     aider_model: str = "Qwen/Qwen2.5-Coder-7B-Instruct"
     aider_architecture_file: str = "TARGET_ARCHITECTURE.md"
+    architecture_output_dir: str = "workspaces"  # <dir>/<conversationId>/TARGET_ARCHITECTURE.md
     aider_prompt_caching: bool = True
 
 
